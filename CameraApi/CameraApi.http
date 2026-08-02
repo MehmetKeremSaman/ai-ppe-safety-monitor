@@ -1,0 +1,6 @@
+@CameraApi_HostAddress = http://localhost:5157
+
+GET {{CameraApi_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

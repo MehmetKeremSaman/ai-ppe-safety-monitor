@@ -1,0 +1,30 @@
+services:
+  # 1. YENİ EKLENEN KISIM: Veritabanı Sunucusu
+  db:
+    image: postgres:15
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: supergizlisifre
+      POSTGRES_DB: CameraDb
+    ports:
+      - "5432:5432"
+
+  # 2. Arka Uç (API) Sunucusu
+  backend-api:
+    build:
+      context: ./CameraApi
+    ports:
+      - "5157:8080" # Senin API'nin çalıştığı portu Docker'a bağlıyoruz
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+    depends_on:
+      - db # Önce veritabanı açılsın, sonra API çalışsın
+
+  # 3. Ön Yüz (React) Sunucusu
+  frontend-react:
+    build:
+      context: ./camera-frontend
+    ports:
+      - "5173:80" # React arayüzünün portu
+    depends_on:
+      - backend-api # Önce arka uç çalışsın, sonra ön yüz
