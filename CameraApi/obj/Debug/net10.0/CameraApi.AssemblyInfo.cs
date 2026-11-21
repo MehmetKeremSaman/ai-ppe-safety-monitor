@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("CameraApi")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+7d22cb4e5b985cbbf57167b97fe4c63e45cd3847")]
 [assembly: System.Reflection.AssemblyProductAttribute("CameraApi")]
 [assembly: System.Reflection.AssemblyTitleAttribute("CameraApi")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

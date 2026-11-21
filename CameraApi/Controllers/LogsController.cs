@@ -1,14 +1,15 @@
-using CameraApi.Data;
-using CameraApi.Models;
-using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Authorization;
+using CameraApi.Data;
+using System.Threading.Tasks;
+using System.Linq;
 
 namespace CameraApi.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    [Authorize(Roles = "Admin")] // ÇOK ÖNEMLİ: Logları sadece Adminler görebilir!
+    [Authorize]
     public class LogsController : ControllerBase
     {
         private readonly AppDbContext _context;
@@ -19,10 +20,13 @@ namespace CameraApi.Controllers
         }
 
         [HttpGet]
-        public async Task<ActionResult<IEnumerable<Log>>> GetLogs()
+        public async Task<IActionResult> GetLogs()
         {
-            // En son yapılan işlem en üstte gelsin diye tersten sıralayıp son 50 kaydı alıyoruz
-            return await _context.Logs.OrderByDescending(l => l.Id).Take(50).ToListAsync();
+            var logs = await _context.Logs
+                                     .OrderByDescending(l => l.Date)
+                                     .Take(50)
+                                     .ToListAsync();
+            return Ok(logs);
         }
     }
 }

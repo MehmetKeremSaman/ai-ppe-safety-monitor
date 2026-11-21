@@ -1,0 +1,8 @@
+fastapi
+uvicorn
+python-multipart
+ultralytics
+opencv-python-headless
+numpy
+pika==1.3.2
+requests==2.31.0
